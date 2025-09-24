@@ -32,7 +32,7 @@ REQUEST_COUNT = Counter("payment_requests_total", "Conteo de solicitudes de pago
 
 # OpenTelemetry setup: env OTEL_EXPORTER_OTLP_ENDPOINT, example:
 # OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector.monitoring.svc.cluster.local:4317
-otel_endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT", "http://otel-collector.monitoring.svc.cluster.local:4317")
+otel_endpoint = os.environ.get("OTEL_EXPORTER_OTLP_ENDPOINT")
 resource = Resource.create({"service.name": "payment-service"})
 tracer_provider = TracerProvider(resource=resource)
 otlp_exporter = OTLPSpanExporter(endpoint=otel_endpoint, insecure=True)

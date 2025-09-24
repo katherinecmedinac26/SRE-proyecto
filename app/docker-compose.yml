@@ -26,17 +26,23 @@ services:
   prometheus:
     image: prom/prometheus:latest
     container_name: prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
     volumes:
       - ../iac/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../iac/rules.yml:/etc/prometheus/rules.yml
     ports:
       - "9090:9090"
-    depends_on:
-      - otel-collector
 
   grafana:
     image: grafana/grafana:latest
     container_name: grafana
     ports:
       - "3000:3000"
-    depends_on:
-      - prometheus
+    volumes:
+      - grafana-data:/var/lib/grafana
+    restart: unless-stopped
+    #depends_on:
+    #  - prometheus
+volumes:
+  grafana-data:
